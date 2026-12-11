@@ -1,60 +1,36 @@
-import {useState} from 'react'
-import Navbar from "./sections/Navbar.jsx";
-import Hero from "./sections/Hero.jsx";
-import About from "./sections/About.jsx";
-import Projects from "./sections/Projects.jsx";
-import Contact from "./sections/Contact.jsx";
-import Footer from "./sections/Footer.jsx";
-import Experience from "./sections/Experience.jsx";
-import Education from "./sections/Education.jsx";
-
-import {motion, useMotionValueEvent, useScroll, AnimatePresence  } from "motion/react"
+import { MotionConfig } from 'motion/react';
+import Navbar from './sections/Navbar.jsx';
+import Hero from './sections/Hero.jsx';
+import Work from './sections/Work.jsx';
+import Journey from './sections/Journey.jsx';
+import About from './sections/About.jsx';
+import Contact from './sections/Contact.jsx';
+import Footer from './sections/Footer.jsx';
+import useLenis from './components/motion/useLenis.js';
 
 const App = () => {
-    const { scrollYProgress } = useScroll()
-    const [progress, setProgress] = useState(0)
-
-    useMotionValueEvent(scrollYProgress, "change", (latest) => {
-        setProgress(Math.round(latest * 100));
-    })
-
-    const isMobile = /Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+    useLenis();
 
     return (
-        <div>
-            <AnimatePresence>
-                {progress > 4 && (
-                    <motion.div
-                        initial={{ opacity: 0, scale: 0.95 }}
-                        animate={{ opacity: 1, scale: 1 }}
-                        exit={{ opacity: 0, scale: 0.95 }}
-                        transition={{ duration: 0.3 }}
-                        className="fixed top-[calc(50%-80px)] right-[1px] transform p-2 rounded flex flex-row items-center gap-2 z-50"
-                    >
-                        {!isMobile && <p className="text-[12px]">{progress}</p>}
-                        {/* Progress Bar Container */}
-                        <div className="relative w-1 h-40 bg-black-200 overflow-hidden rounded-full bg-accent bg-opacity-20 blur-[1px]">
-                            {/* Inner Fill, starting from the top */}
-                            <div
-                                className="bg-blue-400 absolute left-0 right-0 rounded"
-                                style={{ height: `${progress}%` }}
-                            ></div>
-                        </div>
-                    </motion.div>
-                )}
-        </AnimatePresence>
-
-    <main className="max-w-7xl mx-auto">
-               <Navbar />
+        <MotionConfig reducedMotion="user">
+            <a
+                href="#main"
+                className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[80] focus:rounded-full focus:bg-ink-950 focus:px-4 focus:py-2 focus:text-paper-50"
+            >
+                Skip to content
+            </a>
+            <div aria-hidden="true" className="grain" />
+            <Navbar />
+            <main id="main">
                 <Hero />
                 <About />
-                <Education />
-                <Projects />
-                <Experience />
+                <Work />
+                <Journey />
                 <Contact />
-                <Footer />
             </main>
-        </div>
-    )
-}
-export default App
+            <Footer />
+        </MotionConfig>
+    );
+};
+
+export default App;

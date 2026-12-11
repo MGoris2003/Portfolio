@@ -1,333 +1,137 @@
-@import url('https://fonts.cdnfonts.com/css/general-sans');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-* {
-    scroll-behavior: smooth;
+/* Display + body: Schibsted Grotesk (variable 400-900, 47KB, OFL). */
+@font-face {
+    font-family: 'Schibsted Grotesk';
+    src: url('/fonts/SchibstedGrotesk-Variable.woff2') format('woff2');
+    font-weight: 400 900;
+    font-style: normal;
+    font-display: swap;
 }
 
-:root {
-    -ms-overflow-style: none;  /* IE and Edge */
-    scrollbar-width: none;  /* Firefox */
+/* Labels, dates, indices: Geist Mono (variable, 71KB, OFL). */
+@font-face {
+    font-family: 'Geist Mono';
+    src: url('/fonts/GeistMono-Variable.woff2') format('woff2');
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
 }
 
-body {
-    font-family: 'General Sans', sans-serif;
-    cursor: url("/assets/custom-cursor.png"), auto;
-}
-
-a {
-    cursor: inherit !important;
-}
-
-button {
-    cursor:  inherit !important;
-}
-.custom-shape-divider-top {
-    position: absolute;
-    top: -1px;
-    left: 0;
-    width: 100%;
-    overflow: hidden;
-    line-height: 0;
-}
-
-.custom-shape-divider-top svg {
-    position: relative;
-    display: block;
-    width: calc(142% + 1.3px);
-    height: 115px;
-}
-
-
-.custom-shape-divider-bottom {
-    position: absolute;
-    bottom: -1px;
-    left: 0;
-    width: 100%;
-    overflow: hidden;
-    line-height: 0;
-    transform: rotate(180deg);
-}
-
-.custom-shape-divider-bottom svg {
-    position: relative;
-    display: block;
-    width: calc(130% + 1.3px);
-    height: 100px;
-}
-
-
-
-
-/* Animate the inner text */
-
-
-/* On hover of the anchor, move only the inner text */
-.nav-li_a:hover .nav-li__text {
-    transform: translateY(-5px);
-}
-
-p {
-    color: #DDE6ED;
-}
-
-
-@layer utilities {
+@layer base {
+    html {
+        color-scheme: light;
+        -webkit-text-size-adjust: 100%;
+    }
 
     body {
-        @apply bg-primary ;
-    }
-    .custom-shape-divider-bottom .shape-fill, .custom-shape-divider-top .shape-fill {
-        @apply fill-primary
+        @apply bg-paper-100 font-sans text-base text-ink-700 antialiased;
+        font-kerning: normal;
     }
 
-    .cursor{
-        @apply fixed w-10 h-10 border-2 rounded-full border-solid border-white left-0 z-50 pointer-events-none;
+    h1, h2, h3 {
+        @apply font-display text-ink-950;
+        text-wrap: balance;
     }
 
-    .cursor-hover {
-        @apply w-20 h-20 transition duration-200 ease-out;
+    p {
+        text-wrap: pretty;
     }
 
-    .c-space {
-        @apply sm:px-10 px-5;
+    ::selection {
+        @apply bg-cobalt-600 text-paper-50;
     }
 
-    .head-text {
-        @apply sm:text-4xl text-3xl font-semibold text-[#DDE6ED];
+    /* Anchored sections land below the fixed header. */
+    section[id] {
+        scroll-margin-top: 4rem;
     }
 
-    .nav-ul {
-        @apply flex flex-col items-center gap-4 sm:flex-row md:gap-6 relative z-20;
+    /* One visible focus style for everything interactive. */
+    :focus-visible {
+        @apply outline-none ring-2 ring-cobalt-600 ring-offset-2 ring-offset-paper-100;
     }
-
-    .nav-li {
-        @apply text-[#DDE6ED] hover:text-white font-generalsans max-sm:hover:bg-black-500 max-sm:w-full max-sm:rounded-md py-2 max-sm:px-5;
-    }
-
-    .nav-li_a {
-        @apply text-lg md:text-base hover:text-white transition-colors;
-    }
-
-    .nav-sidebar {
-        @apply absolute left-0 right-0 bg-secondary backdrop-blur-sm transition-all duration-300 ease-in-out overflow-hidden z-20 mx-auto sm:hidden block;
-    }
-
-    .text-gray_gradient {
-        @apply bg-gradient-to-r from-[#BEC1CF] from-60% via-[#D5D8EA] via-60% to-[#D5D8EA] to-100% bg-clip-text text-transparent;
-    }
-
-    /* button component */
-    .btn {
-        @apply flex gap-4 items-center justify-center p-3 rounded-md bg-tertiary  transition-all active:scale-95 text-white mx-auto;
-    }
-
-    .btn-ping {
-        @apply animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75;
-    }
-
-    .btn-ping_dot {
-        @apply relative inline-flex rounded-full h-3 w-3 bg-green-500;
-    }
-
-    /* hero section */
-    .hero_tag {
-        @apply text-center sm:text-3xl xl:text-2xl text-sm  !leading-normal;
-    }
-
-    .hero_link {
-        @apply sm:w-8 w-6  sm:h-8 h-6 hover:scale-110 transition-transform m-2;
-    }
-
-    /* about section */
-    .grid-container {
-        @apply w-full h-full border border-[#DDE6ED] bg-secondary/50 bg-opacity-80 rounded-lg sm:p-7 p-4 flex flex-col justify-around relative z-20 ;
-    }
-
-    .grid-container::before {
-        @apply content-[''] h-full left-0  absolute top-0 w-full -z-50 opacity-0 transition-opacity duration-0 ;
-        border-radius: inherit;
-        background: radial-gradient(
-        800px circle at var(--mouse-x) var(--mouse-y),
-        rgba(255, 255, 255, 0.06),
-        transparent 40%
-        );
-    }
-
-    .grid-container:hover::before {
-        @apply opacity-100;
-    }
-
-    .grid-border {
-        @apply content-[''] h-full left-0  absolute top-0 w-full z-10 opacity-0 transition-opacity duration-0 ;
-        border-radius: inherit;
-        background: radial-gradient(
-                400px circle at var(--mouse-x) var(--mouse-y),
-                rgba(255, 255, 255, 0.3),
-                transparent 40%
-        );
-    }
-
-    .grid-headtext {
-        @apply text-xl font-semibold mb-2 text-white  font-generalsans;
-    }
-
-    .grid-subtext {
-        @apply text-quaternary text-base font-generalsans;
-    }
-
-    .grid-container:hover .grid-subtext {
-        @apply text-white;
-    }
-
-    .copy-container {
-        @apply flex justify-center items-center gap-2;
-    }
-
-    /* education section  */
-    #education .vertical-timeline::before {
-        /* this is the vertical line */
-
-        background: rgb(28, 28, 33);
-        border-radius: 4px !important;
-        border: white 2px solid !important;
-        width: 0.5rem;
-        margin-left: -4px;
-    }
-
-    .education-icon {
-        @apply sm:w-10 w-7 sm:h-10 h-7;
-        }
-
-
-
-
-    .vertical-timeline-title {
-        @apply text-base font-semibold mb-2 text-white  font-generalsans;
-    }
-    .vertical-timeline-subtitle{
-        @apply text-[#DDE6ED]  text-sm font-generalsans;
-    }
-
-
-    /* projects section  */
-    .arrow-btn {
-        @apply w-10 h-10 p-3 cursor-pointer active:scale-95 transition-all rounded-full arrow-gradient;
-    }
-
-    .tech-logo {
-        @apply w-10 h-10 rounded-md p-2 bg-neutral-100 bg-opacity-10 backdrop-filter backdrop-blur-lg flex justify-center items-center;
-    }
-
-    /* clients section */
-    .client-container {
-        @apply grid md:grid-cols-2 grid-cols-1 gap-5 mt-12;
-    }
-
-    .client-review {
-        @apply rounded-lg md:p-10 p-5 col-span-1 bg-black-300 bg-opacity-50;
-    }
-
-    .client-content {
-        @apply flex lg:flex-row flex-col justify-between lg:items-center items-start gap-5 mt-7;
-    }
-
-    /*  work experience section */
-    .work-container {
-        @apply grid lg:grid-cols-3 grid-cols-1 gap-5 mt-12;
-    }
-
-    .work-canvas {
-        @apply col-span-1 rounded-lg bg-secondary/50 border border-[#DDE6ED] min-h-96;
-    }
-
-    .work-content {
-        @apply col-span-2 rounded-lg bg-secondary/50 border border-[#DDE6ED];
-    }
-
-    .work-content_container {
-        @apply grid grid-cols-[auto_1fr] items-start gap-5  transition-all ease-in-out duration-500 hover:bg-[#65A6C4] rounded-lg sm:px-5 px-2.5;
-    }
-
-    .work-content_logo {
-        @apply rounded-3xl w-16 h-16 p-2 bg-[#F0F4F8] flex justify-center items-center;
-    }
-
-    .work-content_bar {
-        @apply flex-1 w-0.5 mt-4 h-full bg-[#DDE6ED] group-hover:bg-[#F0F4F8] group-last:hidden;
-    }
-
-    /* contact section */
-    .contact-container {
-        @apply max-w-xl relative z-10 sm:px-10 px-5 mt-24;
-    }
-
-    .field-label {
-        @apply text-lg text-white-600;
-    }
-
-    .field-input {
-        @apply w-full bg-black-300 px-5 py-2 min-h-14 rounded-lg placeholder:text-white-500 text-lg text-white-800 shadow-black-200 shadow-2xl focus:outline-none;
-    }
-
-    .field-btn {
-        @apply bg-black-500 px-5 py-2 min-h-12 rounded-lg shadow-black-200 shadow-2xl flex justify-center items-center text-lg text-white gap-3;
-    }
-
-    .field-btn_arrow {
-        @apply w-2.5 h-2.5 object-contain invert brightness-0;
-    }
-
-    /*  footer */
-    .social-icon {
-        @apply w-16 h-16 rounded-full flex justify-center items-center bg-transparent;
+    /* Script-only focus targets (e.g. <main> after "Back to top") are not controls: no ring. */
+    [tabindex='-1']:focus-visible {
+        @apply ring-0 ring-offset-0;
     }
 }
 
-.waving-hand {
-    animation-name: wave-animation;
-    animation-duration: 2.5s;
-    animation-iteration-count: infinite;
-    transform-origin: 70% 70%;
-    display: inline-block;
+@layer components {
+    /* Page gutter and max width, shared by every section. */
+    .container-page {
+        @apply mx-auto w-full max-w-[90rem] px-5 md:px-10;
+    }
+
+    /* The 12-column Swiss grid (4 columns on phones). */
+    .grid-12 {
+        @apply grid grid-cols-4 gap-x-5 md:grid-cols-12 md:gap-x-6;
+    }
+
+    .section {
+        @apply py-24 md:py-36;
+    }
+
+    /* Mono uppercase label. */
+    .label {
+        @apply font-mono text-xs uppercase tracking-label text-ink-500;
+    }
+
+    /* Text link: ink underline that wipes to cobalt from the left on hover/focus. */
+    .link-wipe {
+        background-image: linear-gradient(theme(colors.cobalt.600), theme(colors.cobalt.600)),
+            linear-gradient(currentColor, currentColor);
+        background-size: 0% 1px, 100% 1px;
+        /* Anchor the line to the text, not the box: links keep a 44px tap height without a floating underline. */
+        background-position: 0 calc(50% + 0.72em), 0 calc(50% + 0.72em);
+        background-repeat: no-repeat;
+        transition: background-size 250ms cubic-bezier(0.16, 1, 0.3, 1), color 150ms ease-out;
+    }
+    .link-wipe:hover,
+    .link-wipe:focus-visible {
+        @apply text-cobalt-600;
+        background-size: 100% 1px, 100% 1px;
+    }
+
+    /* Sphere stage: fade every edge so the field dissolves into the paper instead of being sliced off. */
+    .sphere-stage {
+        --fade: linear-gradient(to bottom, transparent 0, transparent 7%, #000 24%, #000 82%, transparent 100%),
+            linear-gradient(to right, transparent 0, #000 6%, #000 94%, transparent 100%);
+        -webkit-mask-image: var(--fade);
+        -webkit-mask-composite: source-in;
+        mask-image: var(--fade);
+        mask-composite: intersect;
+    }
+
+    /* Paper grain: a faint fractal-noise layer over the whole page. */
+    .grain {
+        @apply pointer-events-none fixed inset-0 z-[70];
+        opacity: 0.05;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
 }
 
-.arrow-gradient {
-    background-image: linear-gradient(
-            to right,
-            rgba(255, 255, 255, 0.1) 10%,
-            rgba(255, 255, 255, 0.000025) 50%,
-            rgba(255, 255, 255, 0.000025) 50%,
-            rgba(255, 255, 255, 0.025) 100%
-    );
+/* Lenis smooth scroll (only started without reduced motion). */
+html.lenis,
+html.lenis body {
+    height: auto;
+}
+.lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+    overflow: hidden;
 }
 
-@keyframes wave-animation {
-    0% {
-        transform: rotate(0deg);
-    }
-    15% {
-        transform: rotate(14deg);
-    }
-    30% {
-        transform: rotate(-8deg);
-    }
-    40% {
-        transform: rotate(14deg);
-    }
-    50% {
-        transform: rotate(-4deg);
-    }
-    60% {
-        transform: rotate(10deg);
-    }
-    70% {
-        transform: rotate(0deg);
-    }
-    100% {
-        transform: rotate(0deg);
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
     }
 }

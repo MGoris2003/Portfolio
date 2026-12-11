@@ -1,81 +1,59 @@
-import {useContext, useRef} from "react";
-import Lottie from "lottie-react";
-import LinkedIn from "/src/json/linkedin.json";
-import GitHub from "/src/json/github.json";
-import Instagram from "/src/json/instagram.json";
-import {CursorContext} from "../components/CursorContext.jsx";
+import { ArrowUp } from '../components/ui/icons.jsx';
+import Rule from '../components/motion/Rule.jsx';
+import { person, socials } from '../content/site.js';
 
-const Footer = () => {
-    const linkedinRef = useRef(null);
-    const githubRef = useRef(null);
-    const instagramRef = useRef(null);
+const linkCls = 'link-wipe inline-flex min-h-11 cursor-pointer items-center gap-2 text-sm text-ink-700 md:min-h-0';
 
-    const cursor = useContext(CursorContext);
-
-    const handleMouseEnter = (ref) => {
-        ref.current?.play();
-        if (cursor.current) {
-            cursor.current.classList.add("cursor-hover");
-        }
-    };
-
-    const handleMouseLeave = (ref) => {
-        ref.current?.stop();
-        if (cursor.current) {
-            cursor.current.classList.remove("cursor-hover");
-        }
-    };
-
-
-    return (
-        <section className={"c-space pt-7 pb-3 border-t border-black-300 flex justify-between items-center flex-wrap gap-5"}>
-            <div className={"text-white-500 flex gap-2"}>
-                <p>Terms & Conditions</p>
-                <p>|</p>
-                <p>Privacy Policy</p>
-            </div>
-
-            <div className={"flex gap-3"}>
-                {/* GitHub Lottie */}
-                <a
-                    href="https://github.com/MathiasGoris2440"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="social-icon"
-                    onMouseEnter={() => handleMouseEnter(githubRef)}
-                    onMouseLeave={() => handleMouseLeave(githubRef)}
-                >
-                    <Lottie animationData={GitHub} loop={true} autoplay={false} lottieRef={githubRef} className={"w-full h-full"} />
-                </a>
-
-                {/* LinkedIn Lottie */}
-                <a
-                    href="https://www.linkedin.com/in/mathias-goris-4574572a0/"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="social-icon"
-                    onMouseEnter={() => handleMouseEnter(linkedinRef)}
-                    onMouseLeave={() => handleMouseLeave(linkedinRef)}
-                >
-                    <Lottie animationData={LinkedIn} loop={false} autoplay={false} lottieRef={linkedinRef} className={"w-full h-full p-3"} />
-                </a>
-
-                {/* Instagram Lottie */}
-                <a
-                    href="https://www.instagram.com/mathiasgoris/"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="social-icon"
-                    onMouseEnter={() => handleMouseEnter(instagramRef)}
-                    onMouseLeave={() => handleMouseLeave(instagramRef)}
-                >
-                    <Lottie animationData={Instagram} loop={false} autoplay={false} lottieRef={instagramRef} className={"w-full h-full p-3"} />
-                </a>
-            </div>
-
-            <p>© 2025 Mathias. All Rights Reserved.</p>
-        </section>
-    );
+/** Smooth scroll to the top (Lenis when running), then move focus there for keyboard users. */
+const backToTop = (e) => {
+    e.preventDefault();
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (window.__lenis) window.__lenis.scrollTo(0, { immediate: reduce });
+    else window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+    const main = document.getElementById('main');
+    if (main) {
+        main.setAttribute('tabindex', '-1');
+        main.focus({ preventScroll: true });
+    }
+    window.history.replaceState(null, '', window.location.pathname + window.location.search);
 };
+
+/** Links row, then the name set across the full width and cropped by the bottom edge. */
+const Footer = () => (
+    <footer className="overflow-hidden">
+        <div className="container-page relative z-10">
+            <Rule />
+            <div className="flex flex-wrap items-center justify-between gap-6 py-8">
+                <p className="font-mono text-xs text-ink-500">
+                    © {new Date().getFullYear()} {person.name}
+                </p>
+
+                <nav aria-label="Social links">
+                    <ul className="flex flex-wrap items-center gap-x-6 gap-y-2">
+                        {socials.map(({ id, label, href }) => (
+                            <li key={id}>
+                                <a href={href} target="_blank" rel="noreferrer" className={linkCls}>
+                                    {label}
+                                    <span className="sr-only"> (opens in a new tab)</span>
+                                </a>
+                            </li>
+                        ))}
+                    </ul>
+                </nav>
+
+                <a href="#main" onClick={backToTop} className={linkCls}>
+                    Back to top
+                    <ArrowUp className="h-4 w-4" />
+                </a>
+            </div>
+        </div>
+        <p
+            aria-hidden="true"
+            className="pointer-events-none -mb-[0.14em] select-none whitespace-nowrap text-center text-[15.2vw] font-extrabold leading-[0.8] tracking-[-0.06em] text-ink-950"
+        >
+            {person.name}
+        </p>
+    </footer>
+);
 
 export default Footer;

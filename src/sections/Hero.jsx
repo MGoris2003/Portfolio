@@ -1,105 +1,138 @@
-import {useContext, useEffect, useRef} from 'react';
-import Spheres1Background from 'https://cdn.jsdelivr.net/npm/threejs-components@0.0.17/build/backgrounds/spheres1.cdn.min.js';
-import HeroTag from "../components/HeroTag.jsx";
-import ScrollDown from "/src/json/Scroll-Down.json";
-import Lottie from "lottie-react";
-import {CursorContext} from "../components/CursorContext.jsx";
-import {useMediaQuery} from "react-responsive";
+import { useEffect, useRef, useState } from 'react';
+import { motion } from 'motion/react';
+import Button from '../components/ui/Button.jsx';
+import { ArrowDown, Download } from '../components/ui/icons.jsx';
+import HeroSpheres from '../components/HeroSpheres.jsx';
+import SplitText from '../components/motion/SplitText.jsx';
+import Rule from '../components/motion/Rule.jsx';
+import { easeOut } from '../components/motion/ease.js';
+import { person, socials } from '../content/site.js';
+
+// Sequence: name letters (0–0.55s) → hairline draws (0.45s) → colophon and info row rise (0.7s+).
+const AFTER_NAME = 0.7;
+
+const rise = (delay) => ({
+    initial: { opacity: 0, y: 12 },
+    animate: { opacity: 1, y: 0 },
+    transition: { duration: 0.4, ease: easeOut, delay },
+});
+
+const profiles = ['github', 'linkedin'].map((id) => socials.find((s) => s.id === id)).filter(Boolean);
+
+const brusselsTime = new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Europe/Brussels',
+    hour: '2-digit',
+    minute: '2-digit',
+    timeZoneName: 'short',
+});
+
+/** Live local time in Belgium, refreshed every 30s. Decorative: hidden from assistive tech. */
+const LocalTime = () => {
+    const [now, setNow] = useState(() => new Date());
+    useEffect(() => {
+        const id = window.setInterval(() => setNow(new Date()), 30_000);
+        return () => window.clearInterval(id);
+    }, []);
+    return (
+        <time aria-hidden="true" dateTime={now.toISOString()} className="tabular-nums">
+            {brusselsTime.format(now)}
+        </time>
+    );
+};
 
 const Hero = () => {
-    const isSmall = useMediaQuery({ maxWidth: 440 });
-    const isMobile = useMediaQuery({ maxWidth: 768 });
-    const isTablet = useMediaQuery({ minWidth: 768, maxWidth: 1024 });
-
-
-    const canvasRef = useRef(null);
-    const bgRef = useRef(null);
-
-    useEffect(() => {
-        // Initialize the background after the canvas is mounted.
-        bgRef.current = Spheres1Background(canvasRef.current, {
-            count: 300,
-            minSize: isSmall ? 1 : isMobile ? 0.5 : isTablet ? 0.4 : 0.3,
-            maxSize: isSmall ? 1.5 : isMobile ? 1.3 : isTablet ? 1.2 : 1,
-            gravity: 0.5,
-        });
-
-        bgRef.current.spheres.setColors([1149259.5862237532, 1078236.696249067, 7415250.439830307]);
-
-        // Cleanup (if provided by the library)
-        return () => {
-            // For example: bgRef.current.dispose();
-        };
-    }, []);
-
-    const cursor = useContext(CursorContext);
-
-    const handleMouseEnter = () => {
-        if (cursor.current) {
-            cursor.current.classList.add("cursor-hover");
-        }
-    };
-
-    const handleMouseLeave = () => {
-        if (cursor.current) {
-            cursor.current.classList.remove("cursor-hover");
-        }
-    };
+    const colophonRef = useRef(null);
+    const [solids] = useState(() => [colophonRef]);
 
     return (
-        <section className="min-h-screen w-full flex flex-col" id="home">
-            {/* Hero Text */}
-            <div className="w-full sm:h-[40vh] h-[24vh]  mx-auto flex flex-col items-center justify-center mt-36 c-space gap-3 relative z-10  ">
-                <p className="sm:text-3xl text-[12px] font-medium text-white text-center font-generalsans border-2 rounded-lg border-[#27374D] bg-[#27374D]/80 p-2">
-                    Hi, I am Mathias Goris <span className="waving-hand">🤚</span>
-                </p>
-                <HeroTag/>
-            </div>
-            <div
-                className="w-full sm:h-[40vh] h-[24vh]  absolute top-32 left-0 pointer-events-none"
-                style={{zIndex: -1}}
-            >
-                <div className="custom-shape-divider-top">
-                    <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120"
-                         preserveAspectRatio="none">
-                        <path
-                            d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z"
-                            className="shape-fill"></path>
-                    </svg>
+        <section aria-labelledby="hero-title" className="flex min-h-[100svh] flex-col">
+            {/* Stage: the sphere field fills everything above the hairline; the spheres pass behind the name. */}
+            <div className="relative isolate flex flex-1 flex-col justify-end overflow-hidden">
+                {/* Edges fade out (see .sphere-stage), so the nav and the hairline sit on clear paper. */}
+                <div className="sphere-stage absolute inset-0 -z-10">
+                    <HeroSpheres solidRefs={solids} />
                 </div>
 
-                <canvas id="webgl-canvas" ref={canvasRef} className="w-full h-full z-[999]"/>
+                {/* Colophon, like the small print on a Swiss poster. */}
+                <motion.div
+                    {...rise(AFTER_NAME)}
+                    className="container-page pointer-events-none absolute inset-x-0 top-24 hidden md:block"
+                >
+                    <p ref={colophonRef} className="ml-auto w-max text-right font-mono text-sm leading-relaxed text-ink-700">
+                        {person.available}
+                        <br />
+                        {person.location}
+                        <br />
+                        <LocalTime />
+                    </p>
+                </motion.div>
 
-                <div className="custom-shape-divider-bottom">
-                    <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120"
-                         preserveAspectRatio="none">
-                        <path
-                            d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z"
-                            className="shape-fill"></path>
-                    </svg>
+                {/* Text lets the pointer through so the spheres react to the cursor and to clicks. */}
+                <div className="container-page pointer-events-none pb-6 pt-28 md:pb-10">
+                    <h1 id="hero-title" aria-label={person.name} className="text-display font-extrabold">
+                        <SplitText text="Mathias" by="letter" inView={false} label={false} className="block" />
+                        <span className="block">
+                            <SplitText text="Goris" by="letter" inView={false} label={false} delay={0.15} />
+                            <motion.span
+                                aria-hidden="true"
+                                className="inline-block text-cobalt-600"
+                                initial={{ opacity: 0, scale: 0 }}
+                                animate={{ opacity: 1, scale: 1 }}
+                                transition={{ duration: 0.5, ease: easeOut, delay: 0.55 }}
+                            >
+                                .
+                            </motion.span>
+                        </span>
+                    </h1>
                 </div>
             </div>
 
-            <div className="w-full flex justify-center items-center gap-10 sm:mt-5 mt-0">
-            <a href="https://www.linkedin.com/in/mathias-goris-4574572a0/" target="_blank" rel="noopener noreferrer" onMouseEnter={handleMouseEnter} onMouseLeave={handleMouseLeave}>
-                <img src="assets/linkedin2.png" alt="LinkedIn" className="hero_link" />
-            </a>
-            <a href="https://github.com/MathiasGoris2440" target="_blank" rel="noopener noreferrer" onMouseEnter={handleMouseEnter} onMouseLeave={handleMouseLeave}>
-                <img src="assets/github.png" alt="GitHub" className="hero_link" />
-            </a>
-                <a href="mailto:mathias.goris@outlook.com" onMouseEnter={handleMouseEnter} onMouseLeave={handleMouseLeave} >
-                    <img src="assets/email.png" alt="Email" className="hero_link" />
-                </a>
-        </div>
+            {/* Info band on plain paper. */}
+            <div className="container-page pb-8 md:pb-12">
+                <Rule inView={false} delay={0.45} />
 
-            {/* Button Container */}
-            <div className="absolute bottom-2 left-0 right-0 w-full z-10 c-space flex items-center justify-center">
-                <a href="#about" className="w-fit">
-                    <Lottie animationData={ScrollDown} loop={true} className={"w-24 h-24"} />
-                </a>
+                <div className="grid-12 gap-y-6 pt-6 md:items-end">
+                    <motion.div {...rise(AFTER_NAME)} className="col-span-4 md:col-span-6">
+                        <p className="max-w-md text-lg font-medium leading-snug text-ink-950 md:text-xl">
+                            AI developer building production agents and .NET systems.{' '}
+                            <span className="text-ink-500">Multi-agent platforms, RAG and voice agents on Azure.</span>
+                        </p>
+                        {/* On phones the colophon moves here as one plain line. */}
+                        <p className="mt-3 font-mono text-sm text-ink-700 md:hidden">
+                            {person.available} · {person.location}
+                        </p>
+                    </motion.div>
+
+                    <motion.div
+                        {...rise(AFTER_NAME + 0.08)}
+                        className="col-span-4 flex flex-wrap items-center gap-x-8 gap-y-3 md:col-span-6 md:justify-end"
+                    >
+                        <ul aria-label="Profiles" className="flex gap-x-5 text-sm">
+                            {profiles.map(({ id, label, href }) => (
+                                <li key={id}>
+                                    <a
+                                        href={href}
+                                        target="_blank"
+                                        rel="noreferrer"
+                                        className="link-wipe inline-flex min-h-11 items-center text-ink-700"
+                                    >
+                                        {label}
+                                        <span className="sr-only"> (opens in a new tab)</span>
+                                    </a>
+                                </li>
+                            ))}
+                        </ul>
+                        <Button href={person.cv} download={person.cvFileName} size="lg" magnetic>
+                            Download CV
+                            <Download className="h-4 w-4" />
+                        </Button>
+                        <Button href="#contact" variant="link" className="gap-2">
+                            Get in touch
+                            <ArrowDown className="h-4 w-4" />
+                        </Button>
+                    </motion.div>
+                </div>
             </div>
-
-
         </section>
     );
 };
