@@ -24,7 +24,7 @@ export const projects = [
         stack: ['Python', 'Computer vision', 'Node.js', 'Vue.js'],
         links: [],
         privateNote: 'Private: company code',
-        media: '/textures/project/backgroundRemover.mp4',
+        media: `${import.meta.env.BASE_URL}textures/project/backgroundRemover.mp4`,
     },
     {
         id: 'crm-howest',
@@ -35,7 +35,7 @@ export const projects = [
         stack: ['TypeScript', 'Node.js', 'PostgreSQL', 'Prisma', 'Tailwind CSS'],
         links: [],
         privateNote: 'Private: client project',
-        media: '/textures/project/CrmHowest.mp4',
+        media: `${import.meta.env.BASE_URL}textures/project/CrmHowest.mp4`,
     },
     {
         id: 'martian',
@@ -45,7 +45,7 @@ export const projects = [
         role: 'Built the front end and back end together with the team.',
         stack: ['Java', 'MySQL', 'JavaScript', 'Sass', 'HTML'],
         links: [{ label: 'Code', href: 'https://github.com/MathiasGoris2440/project-mars.git' }],
-        media: '/textures/project/mars.mp4',
+        media: `${import.meta.env.BASE_URL}textures/project/mars.mp4`,
     },
     {
         id: 'portfolio',
@@ -55,6 +55,6 @@ export const projects = [
         role: 'Designed and built it end to end.',
         stack: ['React', 'Tailwind CSS', 'Three.js', 'Motion'],
         links: [{ label: 'Code', href: 'https://github.com/MathiasGoris2440/Portfolio' }],
-        media: '/textures/project/Portfolio.mp4',
+        media: `${import.meta.env.BASE_URL}textures/project/Portfolio.mp4`,
     },
 ];

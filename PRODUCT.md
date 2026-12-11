@@ -1,4 +1,4 @@
-# Product brief: mathiasgoris.be
+# Product brief: Mathias Goris portfolio
 
 **One Thing:** Mathias is an AI developer who ships production agents, available in Belgium from February 2027. Here is the proof; get the CV or email him.
 

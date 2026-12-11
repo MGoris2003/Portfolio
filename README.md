@@ -9,7 +9,7 @@ I am a passionate IT student with strong programming skills. My goal is to creat
 
 ## 🌍 Live Website
 
-Check out my portfolio: [https://mathiasgoris.be](https://mathiasgoris.be)
+Check out my portfolio: [https://mgoris2003.github.io/Portfolio/](https://mgoris2003.github.io/Portfolio/)
 
 ## ✨ Features
 

@@ -6,7 +6,7 @@ export const person = {
     location: 'Geel, Belgium',
     availability: 'Available from Feb 2027 · Belgium',
     available: 'Available from Feb 2027',
-    cv: '/cv/Mathias_Goris_CV.pdf',
+    cv: `${import.meta.env.BASE_URL}cv/Mathias_Goris_CV.pdf`,
     cvFileName: 'Mathias_Goris_CV.pdf',
 };
 
