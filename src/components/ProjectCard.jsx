@@ -66,7 +66,7 @@ const ProjectVideo = ({ src, title }) => {
                 tabIndex={-1}
                 onPlay={() => setPlaying(true)}
                 onPause={() => setPlaying(false)}
-                className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                className="absolute inset-0 h-full w-full object-contain"
             />
             <button
                 type="button"
@@ -107,7 +107,8 @@ const ProjectCard = ({ project, index }) => {
 
     return (
         <article className="group">
-            <MaskReveal className="relative aspect-[16/10] overflow-hidden bg-paper-200">
+            {/* Recordings are 16:9 and shown whole (contain), so nothing is cropped; the proof block keeps 16:10. */}
+            <MaskReveal className={`relative ${media ? 'aspect-video' : 'aspect-[16/10]'} overflow-hidden bg-paper-200`}>
                 {media ? <ProjectVideo src={media} title={title} /> : highlights && <Highlights items={highlights} />}
             </MaskReveal>
 

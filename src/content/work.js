@@ -16,6 +16,16 @@ export const projects = [
         ],
     },
     {
+        id: 'dvm-games',
+        title: 'DvM Games',
+        context: 'Side project · 2026',
+        pitch: 'A mobile-first PWA for real-time 1v1 games against friends. I built it because every online option I tried was paywalled or not good enough, and now my girlfriend and I play it every day.',
+        role: 'Designed and built it alone: 18 games (Four in a Row, Word Duel, Air Hockey, Sketch Duel, Crossword and more), friends and challenges, and a live lobby. Postgres is the authority: every move goes through a server-validated RPC with Row Level Security, and secrets like the opponent’s word never reach the client.',
+        stack: ['React', 'TypeScript', 'Supabase', 'PostgreSQL', 'Realtime', 'Tailwind CSS', 'PWA', 'Cloudflare'],
+        links: [{ label: 'Play it', href: 'https://dvm-games.mathias-goris.workers.dev' }],
+        media: `${import.meta.env.BASE_URL}textures/project/dvm-games-promo-web.mp4`,
+    },
+    {
         id: 'background-remover',
         title: 'Background Remover',
         context: 'Internship · Spectrum Group (Printlane) · 2024',
