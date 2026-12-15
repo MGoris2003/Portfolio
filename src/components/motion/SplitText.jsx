@@ -17,6 +17,7 @@ const SplitText = ({
     inView = true,
     label = true,
     className = '',
+    swap,
     ...rest
 }) => {
     const Tag = motion[as] ?? motion.span;
@@ -25,6 +26,7 @@ const SplitText = ({
     let n = 0;
 
     const piece = (content, key) => {
+        if (swap?.[n] !== undefined) content = swap[n]; // a letter stood in for by an element (e.g. the sphere "o")
         const d = delay + n++ * step;
         return (
             <motion.span
@@ -70,6 +72,8 @@ SplitText.propTypes = {
     inView: PropTypes.bool,
     label: PropTypes.bool,
     className: PropTypes.string,
+    /** Letter index → node to render in that letter's place (it still rises with the others). */
+    swap: PropTypes.objectOf(PropTypes.node),
 };
 
 export default SplitText;

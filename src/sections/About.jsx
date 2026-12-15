@@ -1,5 +1,6 @@
 import Section from '../components/ui/Section.jsx';
 import Stack from '../components/Stack.jsx';
+import { Reveal, RevealGroup, RevealItem } from '../components/motion/Reveal.jsx';
 import { bio } from '../content/about.js';
 import { person } from '../content/site.js';
 
@@ -9,20 +10,24 @@ const [lead, ...rest] = bio;
 const About = () => (
     <Section id="about" title="About me">
         <div className="grid-12 gap-y-12 md:gap-y-20">
-            <p className="col-span-4 text-lead font-semibold text-ink-950 md:col-span-10">{lead}</p>
+            <Reveal as="p" className="col-span-4 text-lead font-semibold text-ink-950 md:col-span-10">
+                {lead}
+            </Reveal>
 
-            <div className="col-span-4 space-y-6 md:col-span-6 md:col-start-3">
+            <RevealGroup className="col-span-4 space-y-6 md:col-span-6 md:col-start-3">
                 {rest.map((paragraph) => (
-                    <p key={paragraph} className="text-lg text-ink-700">
+                    <RevealItem as="p" key={paragraph} className="text-lg text-ink-700">
                         {paragraph}
-                    </p>
+                    </RevealItem>
                 ))}
-                <p className="label">Based in {person.location}</p>
-            </div>
+                <RevealItem as="p" className="label">
+                    Based in {person.location}
+                </RevealItem>
+            </RevealGroup>
 
-            <div className="col-span-4 md:col-span-12">
+            <Reveal className="col-span-4 md:col-span-12">
                 <Stack />
-            </div>
+            </Reveal>
         </div>
     </Section>
 );

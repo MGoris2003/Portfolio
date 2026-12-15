@@ -4,6 +4,7 @@ import { useReducedMotion } from 'motion/react';
 import Button from './ui/Button.jsx';
 import MaskReveal from './motion/MaskReveal.jsx';
 import CountUp from './motion/CountUp.jsx';
+import { RevealGroup, RevealItem } from './motion/Reveal.jsx';
 import Chip from './ui/Chip.jsx';
 import { ArrowUpRight, GitHub, Lock, Pause, Play } from './ui/icons.jsx';
 
@@ -99,7 +100,7 @@ Highlights.propTypes = {
     items: PropTypes.arrayOf(PropTypes.shape({ value: PropTypes.string, label: PropTypes.string })).isRequired,
 };
 
-/** One project in the Work showcase: full-width media that wipes in, then a two-column text block. */
+/** One project in the Work showcase: full-width media that wipes in, then the two text columns rise after it. */
 const ProjectCard = ({ project, index }) => {
     const { title, context, pitch, role, stack = [], links = [], privateNote, media, highlights } = project;
     const number = String(index + 1).padStart(2, '0');
@@ -110,8 +111,8 @@ const ProjectCard = ({ project, index }) => {
                 {media ? <ProjectVideo src={media} title={title} /> : highlights && <Highlights items={highlights} />}
             </MaskReveal>
 
-            <div className="mt-6 grid gap-x-6 gap-y-6 md:grid-cols-8">
-                <div className="md:col-span-5">
+            <RevealGroup delay={0.15} stagger={0.1} className="mt-6 grid gap-x-6 gap-y-6 md:grid-cols-8">
+                <RevealItem className="md:col-span-5">
                     <p className="label">
                         <span className="text-ink-950">{number}</span>
                         <span aria-hidden="true"> · </span>
@@ -119,9 +120,9 @@ const ProjectCard = ({ project, index }) => {
                     </p>
                     <h3 className="mt-3 text-3xl font-bold tracking-tight md:text-5xl md:leading-[1.02]">{title}</h3>
                     <p className="mt-4 max-w-prose text-lg text-ink-700">{pitch}</p>
-                </div>
+                </RevealItem>
 
-                <div className="space-y-5 md:col-span-3 md:pt-8">
+                <RevealItem className="space-y-5 md:col-span-3 md:pt-8">
                     <div>
                         <p className="label">My role</p>
                         <p className="mt-1 text-base text-ink-700">{role}</p>
@@ -158,8 +159,8 @@ const ProjectCard = ({ project, index }) => {
                             </Chip>
                         )}
                     </div>
-                </div>
-            </div>
+                </RevealItem>
+            </RevealGroup>
         </article>
     );
 };

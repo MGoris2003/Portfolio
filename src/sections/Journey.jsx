@@ -2,6 +2,7 @@ import { useRef } from 'react';
 import PropTypes from 'prop-types';
 import { motion, useReducedMotion, useScroll } from 'motion/react';
 import Section from '../components/ui/Section.jsx';
+import { Reveal } from '../components/motion/Reveal.jsx';
 import { ArrowUpRight } from '../components/ui/icons.jsx';
 import { journey } from '../content/journey.js';
 
@@ -44,7 +45,7 @@ Org.propTypes = { org: PropTypes.string.isRequired, href: PropTypes.string };
 const Entry = ({ item }) => {
     const { type, current, period, role, org, href, points } = item;
     return (
-        <li className="grid-12 gap-y-3 border-b border-ink-300 py-8 md:py-10 md:pl-8">
+        <Reveal as="li" className="grid-12 gap-y-3 border-b border-ink-300 py-8 md:py-10 md:pl-8">
             <div className="col-span-4 md:col-span-3">
                 <Period period={period} current={current} />
             </div>
@@ -71,7 +72,7 @@ const Entry = ({ item }) => {
             <p className="label col-span-4 row-start-1 md:col-span-2 md:row-start-auto md:text-right">
                 {type === 'work' ? 'Work' : 'Study'}
             </p>
-        </li>
+        </Reveal>
     );
 };
 

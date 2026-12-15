@@ -1,6 +1,12 @@
 import { ArrowUp } from '../components/ui/icons.jsx';
+import { motion } from 'motion/react';
 import Rule from '../components/motion/Rule.jsx';
+import { Reveal } from '../components/motion/Reveal.jsx';
+import { easeOut } from '../components/motion/ease.js';
 import { person, socials } from '../content/site.js';
+
+// The footer sits at the very end of the page, so it can never reach a viewport margin: trigger on a sliver.
+const END_VIEW = { once: true, amount: 0.1 };
 
 const linkCls = 'link-wipe inline-flex min-h-11 cursor-pointer items-center gap-2 text-sm text-ink-700 md:min-h-0';
 
@@ -23,7 +29,7 @@ const Footer = () => (
     <footer className="overflow-hidden">
         <div className="container-page relative z-10">
             <Rule />
-            <div className="flex flex-wrap items-center justify-between gap-6 py-8">
+            <Reveal delay={0.2} viewport={END_VIEW} className="flex flex-wrap items-center justify-between gap-6 py-8">
                 <p className="font-mono text-xs text-ink-500">
                     © {new Date().getFullYear()} {person.name}
                 </p>
@@ -45,14 +51,19 @@ const Footer = () => (
                     Back to top
                     <ArrowUp className="h-4 w-4" />
                 </a>
-            </div>
+            </Reveal>
         </div>
-        <p
+        {/* The cropped name rises up from behind the bottom edge. */}
+        <motion.p
             aria-hidden="true"
+            initial={{ y: '45%' }}
+            whileInView={{ y: '0%' }}
+            viewport={END_VIEW}
+            transition={{ duration: 1, ease: easeOut, delay: 0.1 }}
             className="pointer-events-none -mb-[0.14em] select-none whitespace-nowrap text-center text-[15.2vw] font-extrabold leading-[0.8] tracking-[-0.06em] text-ink-950"
         >
             {person.name}
-        </p>
+        </motion.p>
     </footer>
 );
 

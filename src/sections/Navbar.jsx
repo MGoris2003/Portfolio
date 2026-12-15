@@ -3,9 +3,26 @@ import PropTypes from 'prop-types';
 import { AnimatePresence, motion } from 'motion/react';
 import Button from '../components/ui/Button.jsx';
 import { Close, Download, Menu } from '../components/ui/icons.jsx';
+import { at } from '../components/motion/intro.js';
 import { navLinks, person } from '../content/site.js';
 
 const ease = [0.16, 1, 0.3, 1];
+
+/** Page-load entrance: the label rolls up out of its own mask, once (re-renders never replay it). */
+const RollIn = ({ children, delay = 0 }) => (
+    <span className="-mb-[0.15em] inline-flex overflow-hidden pb-[0.15em] align-bottom">
+        <motion.span
+            className="inline-flex"
+            initial={{ y: '110%' }}
+            animate={{ y: '0%' }}
+            transition={{ duration: 0.6, ease, delay: at('nav', delay) }}
+        >
+            {children}
+        </motion.span>
+    </span>
+);
+
+RollIn.propTypes = { children: PropTypes.node, delay: PropTypes.number };
 const PANEL_ID = 'mobile-menu';
 
 /** Which section is in the reading band (a thin line ~40% down the viewport). */
@@ -67,7 +84,7 @@ const SectionLabel = ({ id }) => {
 
 SectionLabel.propTypes = { id: PropTypes.string };
 
-const NavLink = ({ link, active, onClick, className = '' }) => (
+const NavLink = ({ link, active, onClick, className = '', delay = 0 }) => (
     <a
         href={link.href}
         onClick={onClick}
@@ -76,7 +93,7 @@ const NavLink = ({ link, active, onClick, className = '' }) => (
             active ? 'text-ink-950' : 'text-ink-500 hover:text-ink-950'
         } ${className}`}
     >
-        {link.name}
+        <RollIn delay={delay}>{link.name}</RollIn>
         <span
             aria-hidden="true"
             className={`absolute inset-x-0 bottom-1 h-px bg-cobalt-600 transition-opacity duration-150 ease-out ${
@@ -91,6 +108,7 @@ NavLink.propTypes = {
     active: PropTypes.bool,
     onClick: PropTypes.func,
     className: PropTypes.string,
+    delay: PropTypes.number,
 };
 
 const Navbar = () => {
@@ -165,16 +183,16 @@ const Navbar = () => {
             <div className="container-page relative z-10 flex h-16 items-center justify-between">
                 <div className="flex items-center gap-4">
                     <a href="#main" className="-mx-2 px-2 py-2 font-bold tracking-tight text-ink-950">
-                        {person.name}
+                        <RollIn>{person.name}</RollIn>
                     </a>
                     <SectionLabel id={active} />
                 </div>
 
                 <nav aria-label="Primary" className="hidden items-center gap-8 md:flex">
                     <ul className="flex items-center gap-8 text-sm">
-                        {navLinks.map((link) => (
+                        {navLinks.map((link, i) => (
                             <li key={link.id}>
-                                <NavLink link={link} active={active === link.id} />
+                                <NavLink link={link} active={active === link.id} delay={0.06 + i * 0.03} />
                             </li>
                         ))}
                     </ul>
@@ -206,7 +224,7 @@ const Navbar = () => {
                     aria-controls={PANEL_ID}
                     className="-mr-3 inline-flex h-11 w-11 items-center justify-center text-ink-950 md:hidden"
                 >
-                    {open ? <Close className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+                    <RollIn delay={0.06}>{open ? <Close className="h-6 w-6" /> : <Menu className="h-6 w-6" />}</RollIn>
                 </button>
             </div>
 

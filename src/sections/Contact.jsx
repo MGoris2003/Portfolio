@@ -3,6 +3,7 @@ import PropTypes from 'prop-types';
 import emailjs from '@emailjs/browser';
 import { AnimatePresence, motion } from 'motion/react';
 import Section from '../components/ui/Section.jsx';
+import { Reveal } from '../components/motion/Reveal.jsx';
 import Button from '../components/ui/Button.jsx';
 import { Check, Copy, Download } from '../components/ui/icons.jsx';
 import { easeOut as ease } from '../components/motion/ease.js';
@@ -200,7 +201,7 @@ const Contact = () => {
             intro="Hiring in Belgium from February 2027? Send a message or download my CV. I reply within a few days."
         >
             <div className="grid-12 gap-y-12">
-                <div className="col-span-4 md:col-span-5">
+                <Reveal className="col-span-4 md:col-span-5">
                     {/* Container query: the address scales to its column, so it never wraps. */}
                     <div className="[container-type:inline-size]">
                         <CopyEmail />
@@ -218,9 +219,9 @@ const Contact = () => {
                             Download CV
                         </Button>
                     </div>
-                </div>
+                </Reveal>
 
-                <div className="col-span-4 md:col-span-6 md:col-start-7">
+                <Reveal delay={0.1} className="col-span-4 md:col-span-6 md:col-start-7">
                     {/* Stays mounted, so the change is announced reliably. */}
                     <p aria-live="polite" className="sr-only">
                         {status === 'success' ? 'Message sent. Thanks, I’ll reply within a few days.' : ''}
@@ -327,7 +328,7 @@ const Contact = () => {
                             )}
                         </AnimatePresence>
                     </div>
-                </div>
+                </Reveal>
             </div>
         </Section>
     );
